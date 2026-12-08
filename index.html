@@ -3277,8 +3277,14 @@ body.tgb-on #gate { min-height:calc(100dvh - var(--tgb-h, 0px)); }
 
 
 /* ==== 26_кабинет.css ==== */
-﻿/* Визуальный язык кабинета продолжает сцену входа. */
-#app { background:#0b0b0b; }
+/* Визуальный язык кабинета продолжает сцену входа. */
+#app {
+  background-color:#0b0b0b;
+  background-image:linear-gradient(90deg, rgba(7,7,7,.83), rgba(7,7,7,.62)), url('./assets/nexus-array.webp');
+  background-position:center;
+  background-size:cover;
+  background-attachment:fixed;
+}
 #app main { max-width:1600px; }
 #app .ov-heading, #app .pagehead {
   position:relative; isolation:isolate; overflow:hidden;
@@ -3325,6 +3331,8 @@ body.tgb-on #gate { min-height:calc(100dvh - var(--tgb-h, 0px)); }
 @media (prefers-reduced-motion:reduce) {
   #app .ov-heading::before, #app .pagehead::before, #app .view.active { animation:none; }
 }
+
+
 
 </style>
 
