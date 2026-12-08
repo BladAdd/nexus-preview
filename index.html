@@ -3336,7 +3336,7 @@ body.tgb-on #gate { min-height:calc(100dvh - var(--tgb-h, 0px)); }
 
 
 /* ==== 27_свет.css ==== */
-/* Мягкий свет объединяет публичные страницы и кабинет. */
+/* Полупрозрачные полосы света движутся по всей странице. */
 .motion-light {
   position:fixed;
   inset:0;
@@ -3348,24 +3348,23 @@ body.tgb-on #gate { min-height:calc(100dvh - var(--tgb-h, 0px)); }
 .motion-light::before, .motion-light::after {
   content:'';
   position:absolute;
-  inset:-25%;
+  inset:-35%;
   pointer-events:none;
 }
 .motion-light::before {
-  background:radial-gradient(ellipse at 30% 35%, rgba(205,220,196,.13), transparent 38%),
-    radial-gradient(ellipse at 75% 65%, rgba(191,211,224,.11), transparent 40%);
-  animation:light-drift 14s ease-in-out infinite alternate;
+  background:linear-gradient(112deg, transparent 25%, rgba(201,215,221,.025) 33%, rgba(228,236,230,.16) 39%, rgba(186,201,194,.035) 46%, transparent 53%, rgba(210,222,215,.10) 62%, transparent 72%);
+  animation:light-drift 12s ease-in-out infinite alternate;
 }
 .motion-light::after {
-  inset:0;
-  background:radial-gradient(circle 300px at var(--light-x,50%) var(--light-y,45%), rgba(224,235,210,.16), transparent 75%);
-  opacity:0;
-  transition:opacity .6s ease;
+  background:linear-gradient(125deg, transparent 30%, rgba(221,231,219,.09) 40%, transparent 50%, rgba(198,213,218,.08) 57%, transparent 67%);
+  transform:translate3d(var(--light-x, 0px), var(--light-y, 0px), 0);
+  transition:transform 1.2s ease-out, opacity .8s ease;
+  opacity:.45;
 }
 .motion-light.is-active::after { opacity:1; }
 @keyframes light-drift {
-  from { transform:translate3d(-5%,-3%,0) rotate(-5deg) scale(1); opacity:.45; }
-  to { transform:translate3d(6%,4%,0) rotate(7deg) scale(1.16); opacity:1; }
+  from { transform:translate3d(-12%,-4%,0) rotate(-4deg); opacity:.5; }
+  to { transform:translate3d(12%,4%,0) rotate(5deg); opacity:1; }
 }
 @media (prefers-reduced-motion:reduce) {
   .motion-light { display:none; }
@@ -9605,8 +9604,8 @@ document.addEventListener('keydown', function (e) {
 
   window.addEventListener('pointermove', function (event) {
     if (reducedMotion.matches || event.pointerType !== 'mouse') return;
-    x = event.clientX;
-    y = event.clientY;
+    x = (event.clientX / window.innerWidth - 0.5) * 100;
+    y = (event.clientY / window.innerHeight - 0.5) * 60;
     if (frame) return;
     frame = requestAnimationFrame(function () {
       light.style.setProperty('--light-x', x + 'px');
